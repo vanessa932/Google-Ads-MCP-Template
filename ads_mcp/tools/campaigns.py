@@ -154,6 +154,99 @@ def set_campaign_target_cpa(
     )
 
 
+_GEO_TARGET_TYPES = ("PRESENCE", "PRESENCE_OR_INTEREST")
+
+
+@mcp.tool(annotations=ToolAnnotations(destructiveHint=True))
+def update_campaign_settings(
+    customer_id: str,
+    campaign_id: str,
+    target_search_partners: bool | None = None,
+    target_display_network: bool | None = None,
+    positive_geo_target_type: str | None = None,
+    validate_only: bool = False,
+) -> Dict[str, Any]:
+    """Changes a campaign's network and location-option settings.
+
+    Only the arguments you pass are changed; the rest stay as they are.
+
+    Args:
+        customer_id: The Google Ads account.
+        campaign_id: The campaign to update.
+        target_search_partners: True/False to turn Google search partners
+            on/off (network_settings.target_search_network).
+        target_display_network: True/False to turn the Display Network
+            on/off for a Search campaign
+            (network_settings.target_content_network).
+        positive_geo_target_type: PRESENCE (only people in or regularly in
+            the targeted locations) or PRESENCE_OR_INTEREST.
+        validate_only: If True, only validates the request.
+
+    Returns the mutate result plus the campaign's settings read back from
+    the API after the change.
+    """
+    if (
+        target_search_partners is None
+        and target_display_network is None
+        and positive_geo_target_type is None
+    ):
+        raise ToolError("Pass at least one setting to change.")
+
+    client = utils.get_googleads_client()
+    service = client.get_service("CampaignService")
+    cid = utils.clean_customer_id(customer_id)
+    op = client.get_type("CampaignOperation")
+    campaign = op.update
+    campaign.resource_name = service.campaign_path(cid, campaign_id)
+
+    paths = []
+    if target_search_partners is not None:
+        campaign.network_settings.target_search_network = bool(
+            target_search_partners
+        )
+        paths.append("network_settings.target_search_network")
+    if target_display_network is not None:
+        campaign.network_settings.target_content_network = bool(
+            target_display_network
+        )
+        paths.append("network_settings.target_content_network")
+    if positive_geo_target_type is not None:
+        geo_type = positive_geo_target_type.upper()
+        if geo_type not in _GEO_TARGET_TYPES:
+            raise ToolError(
+                f"Unknown positive_geo_target_type '{positive_geo_target_type}'."
+                f" Use one of: {_GEO_TARGET_TYPES}"
+            )
+        campaign.geo_target_type_setting.positive_geo_target_type = (
+            client.enums.PositiveGeoTargetTypeEnum[geo_type]
+        )
+        paths.append("geo_target_type_setting.positive_geo_target_type")
+
+    # Explicit mask: a field set to False is the proto default and would be
+    # dropped by an auto-generated mask, silently skipping the change.
+    op.update_mask.paths.extend(paths)
+
+    result = utils.mutate(
+        "CampaignService",
+        "MutateCampaignsRequest",
+        "mutate_campaigns",
+        customer_id,
+        [op],
+        validate_only,
+    )
+    if not validate_only:
+        result["current_settings"] = utils.run_query(
+            cid,
+            "SELECT campaign.id, campaign.name, "
+            "campaign.network_settings.target_google_search, "
+            "campaign.network_settings.target_search_network, "
+            "campaign.network_settings.target_content_network, "
+            "campaign.geo_target_type_setting.positive_geo_target_type "
+            f"FROM campaign WHERE campaign.id = {int(campaign_id)}",
+        )
+    return result
+
+
 @mcp.tool(annotations=ToolAnnotations(destructiveHint=True))
 def set_campaign_status(
     customer_id: str,
