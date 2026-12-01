@@ -31,6 +31,7 @@ EXPECTED_TOOLS = {
     "update_campaign_budget",
     "create_campaign",
     "set_campaign_status",
+    "update_campaign_settings",
     "create_ad_group",
     "update_ad_group",
     "create_responsive_search_ad",
