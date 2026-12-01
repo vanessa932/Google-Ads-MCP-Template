@@ -175,8 +175,11 @@ Google Ads MCP deste servidor:
 | `google-ads-analyzer` | mathiaschu/google-ads-analyzer | Diagnóstico: Quality Score, Impression Share, Smart Bidding, PMax (só a skill) |
 | `kastri-google-ads` | kastriasani/google-ads-skills | Pesquisa, keywords, concorrência, plano de mídia, setup, copy, forecast, relatórios, testes A/B, roast |
 
-**Instalar:** no Claude, Configurações → Plugins → adicionar marketplace →
-`vanessa932/Google-Ads-MCP-Template`, depois instalar os plugins desejados.
+**Instalar:**
+- claude.ai (admin da organização): Organization settings → Plugins & skills →
+  Marketplaces → Add → GitHub → `vanessa932/Google-Ads-MCP-Template`.
+- Claude Code: `/plugin marketplace add vanessa932/Google-Ads-MCP-Template`
+  e depois `/plugin install <nome>@vanessa-google-ads`.
 
 As regras de segurança deste servidor (campanhas novas pausadas, `validate_only`,
 confirmação antes de alterar) continuam valendo acima de qualquer skill.
