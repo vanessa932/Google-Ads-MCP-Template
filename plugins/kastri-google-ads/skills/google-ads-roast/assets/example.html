@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strategy Roast Council - Google Ads Skill Suite</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#08090d; --bg2:#0b0d14; --surface:#10131e; --surface2:#161a28;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#eceef4; --dim:#9aa0b4; --faint:#6a7088;
+  --gold:#e8b873; --indigo:#8aa2ff; --mint:#5fe3c0; --violet:#c79bff;
+  --good:#5fe3c0; --warn:#e8b873; --bad:#f08a8a;
+  --grad:linear-gradient(120deg,#8aa2ff 0%,#5fe3c0 100%);
+  --grad-gold:linear-gradient(120deg,#e8b873,#f0c89a);
+  --r:18px; --r-sm:12px;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.75);
+  --shadow-soft:0 12px 30px -18px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 480px at 18% -8%, rgba(138,162,255,.16), transparent 60%),
+    radial-gradient(800px 420px at 92% -4%, rgba(95,227,192,.12), transparent 62%);
+  background-attachment:fixed;
+}
+h1,h2,h3,.serif{font-family:'Fraunces','Georgia',serif; font-weight:500; letter-spacing:-.01em;}
+a{color:inherit; text-decoration:none}
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+.eyebrow{font:600 11px/1 'Inter',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--faint)}
+
+/* Header */
+.top{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+  background:rgba(8,9,13,.72); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; gap:18px; height:66px}
+.brand{display:flex; align-items:center; gap:12px; font-weight:600; letter-spacing:.02em}
+.brand .dot{width:11px; height:11px; border-radius:50%; background:var(--grad);
+  box-shadow:0 0 16px rgba(138,162,255,.7)}
+.brand small{color:var(--faint); font-weight:500; letter-spacing:.16em; text-transform:uppercase; font-size:10.5px}
+.top .meta{margin-left:auto; display:flex; gap:22px; color:var(--dim); font-size:13px}
+.top .meta b{color:var(--text); font-weight:600}
+
+/* Hero */
+.hero{padding:74px 0 40px}
+.hero h1{font-size:clamp(34px,5.2vw,60px); line-height:1.04; margin:0 0 18px; max-width:14ch}
+.hero h1 em{font-style:italic; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p.lead{font-size:18px; color:var(--dim); max-width:62ch; margin:0 0 34px}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:8px}
+.stat{background:linear-gradient(180deg,var(--surface),var(--bg2));
+  border:1px solid var(--line); border-radius:var(--r); padding:22px 20px}
+.stat .n{font-family:'Fraunces',serif; font-size:38px; line-height:1; background:var(--grad);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.stat .l{margin-top:8px; color:var(--dim); font-size:13px}
+
+/* Distribution bar */
+.dist{margin:30px 0 6px; border:1px solid var(--line); border-radius:var(--r); padding:20px 22px; background:var(--surface)}
+.dist .row{display:flex; height:12px; border-radius:8px; overflow:hidden; margin-bottom:14px}
+.dist .row span{display:block}
+.dist .legend{display:flex; flex-wrap:wrap; gap:18px; font-size:13px; color:var(--dim)}
+.dist .legend i{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:7px; vertical-align:middle}
+
+/* Controls */
+.controls{position:sticky; top:66px; z-index:40; background:rgba(8,9,13,.82); backdrop-filter:blur(12px);
+  padding:18px 0; margin:26px 0 8px; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.controls .wrap{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.chip{border:1px solid var(--line2); background:transparent; color:var(--dim); font:500 13px 'Inter',sans-serif;
+  padding:8px 15px; border-radius:999px; cursor:pointer; transition:.18s}
+.chip:hover{color:var(--text); border-color:var(--text)}
+.chip.active{background:var(--text); color:#0a0b10; border-color:var(--text); font-weight:600}
+.search{margin-left:auto; flex:1; min-width:200px; max-width:300px}
+.search input{width:100%; background:var(--surface); border:1px solid var(--line2); color:var(--text);
+  padding:10px 14px; border-radius:999px; font:500 13px 'Inter',sans-serif; outline:none}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:var(--indigo)}
+
+/* Skill grid */
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:30px 0 20px}
+.card{position:relative; display:flex; flex-direction:column; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--r); padding:24px 22px 20px; overflow:hidden;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease}
+.card::before{content:''; position:absolute; inset:0 0 auto 0; height:3px; background:var(--ca,var(--grad)); opacity:.0; transition:.2s}
+.card:hover{transform:translateY(-5px); border-color:var(--line2); box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .cat{font:600 10.5px/1 'Inter',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--cc,var(--indigo))}
+.card h3{font-size:21px; margin:12px 0 6px}
+.card .name{font:500 12px 'JetBrains Mono','SFMono-Regular',monospace; color:var(--faint)}
+.card p{color:var(--dim); font-size:13.5px; margin:13px 0 16px; flex:1}
+.ships{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px}
+.ships .s{font:500 11px 'JetBrains Mono',monospace; color:var(--dim); background:var(--surface2);
+  border:1px solid var(--line); border-radius:6px; padding:4px 8px}
+.card .foot{display:flex; align-items:center; gap:10px; margin-top:auto}
+.badge{font:600 10.5px/1 'Inter',sans-serif; letter-spacing:.04em; padding:5px 9px; border-radius:6px;
+  border:1px solid var(--line2); color:var(--dim)}
+.badge.adapted{color:var(--mint); border-color:rgba(95,227,192,.35)}
+.badge.new{color:var(--indigo); border-color:rgba(138,162,255,.35)}
+.badge.hybrid{color:var(--gold); border-color:rgba(232,184,115,.4)}
+.view{margin-left:auto; font:600 13px 'Inter',sans-serif; color:var(--text); display:inline-flex; align-items:center; gap:7px}
+.view svg{transition:.2s}
+.card:hover .view svg{transform:translateX(4px)}
+.cat-head{grid-column:1/-1; display:flex; align-items:baseline; gap:14px; margin:24px 0 2px}
+.cat-head h2{font-size:24px; margin:0}
+.cat-head span{color:var(--faint); font-size:13px}
+
+/* Footer */
+.foot-band{border-top:1px solid var(--line); margin-top:40px; padding:40px 0 60px; color:var(--dim)}
+.foot-band code{background:var(--surface2); border:1px solid var(--line); padding:3px 9px; border-radius:6px;
+  font:500 13px 'JetBrains Mono',monospace; color:var(--text)}
+.foot-band .cmds{display:flex; flex-direction:column; gap:10px; margin:18px 0}
+
+/* ===== Example page components ===== */
+.ex-top{padding:46px 0 8px}
+.back{color:var(--dim); font-size:13px; display:inline-flex; gap:8px; align-items:center; margin-bottom:22px}
+.back:hover{color:var(--text)}
+.ex-top h1{font-size:clamp(30px,4.4vw,46px); margin:10px 0 12px}
+.ex-top .sub{color:var(--dim); font-size:17px; max-width:64ch}
+.tagrow{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 4px; align-items:center}
+.pill{font:600 11px 'Inter',sans-serif; letter-spacing:.04em; padding:6px 11px; border-radius:999px;
+  border:1px solid var(--line2); color:var(--dim)}
+.pill.mono{font-family:'JetBrains Mono',monospace; font-weight:500}
+.sample-tag{font:600 10.5px 'Inter',sans-serif; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold); border:1px solid rgba(232,184,115,.4); padding:6px 11px; border-radius:999px}
+
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:26px; margin:20px 0;
+  box-shadow:var(--shadow-soft)}
+.panel h2{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin:0 0 18px; font-family:'Inter',sans-serif; font-weight:600}
+.cols{display:grid; gap:20px}
+.cols.c2{grid-template-columns:1fr 1fr}
+.cols.c3{grid-template-columns:repeat(3,1fr)}
+
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.kpi{background:var(--surface2); border:1px solid var(--line); border-radius:var(--r-sm); padding:18px}
+.kpi .l{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+.kpi .v{font-family:'Fraunces',serif; font-size:30px; margin:8px 0 4px; line-height:1}
+.kpi .d{font-size:12.5px; font-weight:600}
+.kpi .d.up{color:var(--good)} .kpi .d.down{color:var(--bad)} .kpi .d.flat{color:var(--dim)}
+
+table.tbl{width:100%; border-collapse:collapse; font-size:13.5px}
+table.tbl th{text-align:left; color:var(--faint); font:600 11px 'Inter',sans-serif; letter-spacing:.08em;
+  text-transform:uppercase; padding:0 14px 12px; border-bottom:1px solid var(--line)}
+table.tbl td{padding:13px 14px; border-bottom:1px solid var(--line); color:var(--text)}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl td.num,table.tbl th.num{text-align:right; font-variant-numeric:tabular-nums}
+.tg{font:600 11px 'Inter',sans-serif; padding:3px 8px; border-radius:6px; display:inline-block}
+.tg.good{color:var(--good); background:rgba(95,227,192,.1)}
+.tg.warn{color:var(--warn); background:rgba(232,184,115,.12)}
+.tg.bad{color:var(--bad); background:rgba(240,138,138,.12)}
+.tg.mut{color:var(--dim); background:var(--surface2)}
+
+.bars{display:flex; flex-direction:column; gap:14px}
+.bar .top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:7px; color:var(--dim)}
+.bar .top b{color:var(--text); font-weight:600}
+.bar .track{height:9px; background:var(--surface2); border-radius:6px; overflow:hidden}
+.bar .fill{height:100%; border-radius:6px; background:var(--grad)}
+
+.ring-wrap{display:flex; align-items:center; gap:24px}
+.ring-wrap .meta .big{font-family:'Fraunces',serif; font-size:24px}
+.ring-wrap .meta .small{color:var(--dim); font-size:13px}
+
+.adp{background:#fff; border-radius:12px; padding:18px 20px; color:#202124; font-family:Arial,sans-serif; box-shadow:var(--shadow-soft)}
+.adp .ad-tag{font:700 11px Arial; color:#202124; margin-right:8px}
+.adp .url{color:#202124; font-size:14px; margin:2px 0 3px}
+.adp .url span{color:#5f6368}
+.adp .hl{color:#1a0dab; font-size:20px; line-height:1.3; margin:2px 0; font-weight:400}
+.adp .ds{color:#4d5156; font-size:14px; margin-top:3px}
+.adp .ext{margin-top:10px; display:flex; gap:18px; flex-wrap:wrap}
+.adp .ext a{color:#1a0dab; font-size:13px}
+
+.meter{display:flex; gap:6px; margin:10px 0}
+.meter .seg{flex:1; height:8px; border-radius:4px; background:var(--surface2)}
+.meter .seg.on{background:var(--grad)}
+.lvl{font-family:'Fraunces',serif; font-size:22px; margin-top:6px}
+
+.reco{display:flex; flex-direction:column; gap:12px}
+.reco .item{display:flex; gap:14px; align-items:flex-start; padding:14px 16px; background:var(--surface2);
+  border:1px solid var(--line); border-radius:var(--r-sm)}
+.reco .item .ic{width:26px; height:26px; border-radius:50%; flex:none; display:grid; place-items:center;
+  background:var(--grad); color:#0a0b10; font-weight:700; font-size:13px}
+.reco .item .t{font-weight:600; font-size:14px}
+.reco .item .m{color:var(--dim); font-size:12.5px; margin-top:2px}
+.reco .item .tags{margin-left:auto; display:flex; gap:6px; flex:none}
+
+.funnel{display:flex; flex-direction:column; gap:9px}
+.funnel .step{display:flex; align-items:center; gap:14px}
+.funnel .lab{width:130px; color:var(--dim); font-size:13px; flex:none}
+.funnel .barwrap{flex:1; background:var(--surface2); border-radius:8px; overflow:hidden; height:34px; position:relative}
+.funnel .bf{height:100%; background:var(--grad); display:flex; align-items:center; padding:0 12px;
+  color:#0a0b10; font-weight:700; font-size:13px; border-radius:8px}
+.funnel .drop{width:74px; text-align:right; color:var(--bad); font-size:12.5px; font-weight:600; flex:none}
+
+.check{display:flex; flex-direction:column; gap:10px}
+.check .c{display:flex; gap:12px; align-items:flex-start; font-size:13.5px}
+.check .mk{width:20px; height:20px; border-radius:5px; flex:none; display:grid; place-items:center; font-size:12px; font-weight:800}
+.check .mk.ok{background:rgba(95,227,192,.15); color:var(--good)}
+.check .mk.warn{background:rgba(232,184,115,.15); color:var(--warn)}
+.check .mk.fail{background:rgba(240,138,138,.15); color:var(--bad)}
+.check .c .x{color:var(--dim); font-size:12.5px}
+
+.code{background:#0a0c12; border:1px solid var(--line); border-radius:var(--r-sm); padding:16px 18px; overflow:auto}
+.code .cap{font:600 10.5px 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin-bottom:10px}
+.code pre{margin:0; font:13px/1.6 'JetBrains Mono','SFMono-Regular',monospace; color:#c5cbe0; white-space:pre}
+.code .k{color:var(--indigo)} .code .g{color:var(--mint)} .code .o{color:var(--gold)}
+
+.slides{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.slide{aspect-ratio:16/10; background:linear-gradient(160deg,var(--surface2),var(--bg2)); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:16px; display:flex; flex-direction:column; position:relative; overflow:hidden}
+.slide .no{position:absolute; top:12px; right:14px; color:var(--faint); font:600 12px 'Inter'}
+.slide .st{font:600 9.5px 'Inter'; letter-spacing:.14em; text-transform:uppercase; color:var(--cc,var(--indigo))}
+.slide .ti{font-family:'Fraunces',serif; font-size:16px; margin-top:auto; line-height:1.2}
+.slide .ln{height:3px; width:38px; background:var(--grad); border-radius:2px; margin-top:10px}
+
+.gantt{display:flex; flex-direction:column; gap:10px}
+.gantt .ghead{display:grid; grid-template-columns:150px 1fr; font-size:11px; color:var(--faint); letter-spacing:.08em; text-transform:uppercase}
+.gantt .ghead .wk{display:grid; grid-template-columns:repeat(var(--w),1fr)}
+.gantt .grow{display:grid; grid-template-columns:150px 1fr; align-items:center; gap:0}
+.gantt .glab{font-size:13px; color:var(--dim)}
+.gantt .gtrack{display:grid; grid-template-columns:repeat(var(--w),1fr); gap:4px; height:26px}
+.gantt .gcell{border-radius:5px}
+.gantt .gbar{border-radius:6px; background:var(--grad); display:flex; align-items:center; padding:0 10px;
+  color:#0a0b10; font-weight:700; font-size:11.5px}
+
+.note{color:var(--faint); font-size:12.5px; margin-top:8px; font-style:italic}
+</style></head><body><div class="top"><div class="wrap"><div class="brand"><span class="dot"></span>Google Ads <small>Skill Suite</small></div><div class="meta"><span>v0.1.0</span><span><b>14</b> skills</span><span><b>30+</b> tools</span></div></div></div><div class="ex-top"><div class="wrap"><a class="back" href="../../../dashboard/index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All skills</a><div class="eyebrow" style="color:#8AA2FF">Research &amp; Planning</div><h1>Strategy Roast Council</h1><div class="sub">Convenes a five-persona adversarial council to pressure-test a Google Ads idea, campaign, media plan, budget, or offer, then a Judge returns one GO, RESHAPE, or KILL verdict with the cheapest 48-hour test to de-risk it before budget goes live.</div><div class="tagrow"><span class="pill mono">google-ads-roast</span><span class="pill">Adapted</span><span class="sample-tag">Sample output</span></div></div></div><div class="wrap"><div class="panel"><h2>The verdict</h2><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><div style="font-family:'Fraunces',serif;font-size:46px;line-height:1;color:#e8b873">RESHAPE</div><span class="pill" style="border-color:rgba(232,184,115,.4);color:#e8b873">Confidence: medium</span></div><div style="font-size:17px;margin-top:8px">Do not open on broad category terms at full budget. Start high-intent and brand-defended, prove the CPA, then scale.</div><div class="note" style="font-style:normal;margin-top:12px">The unit economics only clear the target on high-intent traffic. Broad category CPC near $7 with a 4 to 5 percent conversion rate puts CPA around $150, above the $96 goal, until the landing page and negatives are tightened.</div></div><div class="cols c2"><div class="panel"><h2>Biggest risk</h2><div style="color:#9aa0b4">Burning 60 percent of the budget on the broad term "project management software" before the landing page is proven to convert.</div></div><div class="panel"><h2>Biggest upside</h2><div style="color:#9aa0b4">48,000 unmet searches a month. At a tightened 6.5 percent conversion rate the $96 CPA is reachable and ROAS clears 4x.</div></div></div><div class="panel"><h2>The cheapest 48-hour test</h2><div style="color:#eceef4;font-weight:600;margin-bottom:6px">Run a $1,500 high-intent exact-match ad group for 48 hours.</div><div style="color:#9aa0b4">Read the true CPC and click-to-lead rate before committing the category budget. It answers the one question the whole plan rests on.</div></div><div class="panel"><h2>The council</h2><table class="tbl"><thead><tr><th class="">Council member</th><th class="">Stance</th><th class="num">Score</th></tr></thead><tbody><tr><td>The Contrarian</td><td>Broad match will leak spend before the page converts</td><td class="num"><span class="tg warn">5 / 10</span></td></tr><tr><td>The Performance Skeptic</td><td>Math works on high-intent, not on category terms</td><td class="num"><span class="tg warn">6 / 10</span></td></tr><tr><td>The Account Strategist</td><td>Structure is sound if you split intent tiers</td><td class="num"><span class="tg good">7 / 10</span></td></tr><tr><td>The Researcher</td><td>Auction is contested but demand is real</td><td class="num"><span class="tg warn">6 / 10</span></td></tr><tr><td>The Searcher</td><td>I would click, but the page must match my query</td><td class="num"><span class="tg good">7 / 10</span></td></tr></tbody></table></div><div class="note">Five persona agents run in parallel and score their own dimension. The Judge resolves the tension into one call, never an average.</div><div class="foot-band"><div class="note" style="font-style:normal">Illustrative sample for the fictional advertiser Lumen Analytics. Generated by google-ads-roast.</div></div></div></body></html>

@@ -161,3 +161,23 @@ GOOGLE_ADS_MCP_TRANSPORT=http GOOGLE_ADS_DEVELOPER_TOKEN=... .venv/bin/google-ad
 ## Disclaimer
 
 This server can spend and modify real money in your ad accounts. Review what your AI assistant proposes — especially budget changes and status changes — and prefer `validate_only` previews plus read-only mode wherever write access isn't needed. This is not an official Google product; portions are derived from [googleads/google-ads-mcp](https://github.com/googleads/google-ads-mcp) (Apache 2.0).
+
+## Plugins de skills de Google Ads
+
+Este repositório também funciona como um **marketplace de plugins** do Claude.
+A pasta `plugins/` traz 4 plugins (32 skills) que funcionam junto com o conector
+Google Ads MCP deste servidor:
+
+| Plugin | Origem | O que faz |
+|---|---|---|
+| `kelpi-google-ads` | kelpi-ai/google-ads-skills | Auditoria semanal, termos de pesquisa, negativas, Quality Score, RSA, lances, conversões, plano de alterações |
+| `aidea-google-ads` | itallstartedwithaidea/google-ads-skills | Análise GAQL, auditoria, alterações seguras (CEP), matemática de PPC |
+| `google-ads-analyzer` | mathiaschu/google-ads-analyzer | Diagnóstico: Quality Score, Impression Share, Smart Bidding, PMax (só a skill) |
+| `kastri-google-ads` | kastriasani/google-ads-skills | Pesquisa, keywords, concorrência, plano de mídia, setup, copy, forecast, relatórios, testes A/B, roast |
+
+**Instalar:** no Claude, Configurações → Plugins → adicionar marketplace →
+`vanessa932/Google-Ads-MCP-Template`, depois instalar os plugins desejados.
+
+As regras de segurança deste servidor (campanhas novas pausadas, `validate_only`,
+confirmação antes de alterar) continuam valendo acima de qualquer skill.
+Cada plugin mantém a licença original do repositório de origem.

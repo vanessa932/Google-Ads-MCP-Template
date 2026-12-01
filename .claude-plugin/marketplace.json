@@ -1,0 +1,36 @@
+{
+  "name": "vanessa-google-ads",
+  "owner": {
+    "name": "Vanessa"
+  },
+  "metadata": {
+    "description": "Skills de Google Ads para usar junto com o conector Google Ads MCP deste repositório",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "kelpi-google-ads",
+      "source": "./plugins/kelpi-google-ads",
+      "description": "12 skills: auditoria semanal, scorecard, termos de pesquisa, negativas, Quality Score, RSA, lances, conversões e plano de alterações. (origem: github.com/kelpi-ai/google-ads-skills)",
+      "version": "0.1.0"
+    },
+    {
+      "name": "aidea-google-ads",
+      "source": "./plugins/aidea-google-ads",
+      "description": "Análise de campanhas, auditoria, escrita segura, matemática de PPC e integração MCP. (origem: github.com/itallstartedwithaidea/google-ads-skills)",
+      "version": "0.1.0"
+    },
+    {
+      "name": "google-ads-analyzer",
+      "source": "./plugins/google-ads-analyzer",
+      "description": "Diagnóstico Google Ads: GAQL, Quality Score, Impression Share, Smart Bidding e Performance Max. (origem: github.com/mathiaschu/google-ads-analyzer)",
+      "version": "0.1.0"
+    },
+    {
+      "name": "kastri-google-ads",
+      "source": "./plugins/kastri-google-ads",
+      "description": "15 skills: pesquisa, palavras-chave, concorrência, plano de mídia, setup, copy, funil, forecast, lances, relatórios, auditoria, testes A/B, apresentação, roast. (origem: github.com/kastriasani/google-ads-skills)",
+      "version": "0.1.0"
+    }
+  ]
+}

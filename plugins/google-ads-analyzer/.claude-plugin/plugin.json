@@ -1,0 +1,8 @@
+{
+  "name": "google-ads-analyzer",
+  "version": "0.1.0",
+  "description": "Diagnóstico Google Ads: GAQL, Quality Score, Impression Share, Smart Bidding e Performance Max.",
+  "author": {
+    "name": "mathiaschu"
+  }
+}
