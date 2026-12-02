@@ -56,7 +56,8 @@ All report tools accept predefined ranges (`LAST_7_DAYS`, `LAST_30_DAYS`, `LAST_
 | `add_negative_keywords` | Campaign-level negative keywords |
 | `apply_recommendations` | Apply recommendations (budget increases always refused; risky ones need explicit approval) |
 | `dismiss_recommendations` | Dismiss recommendations (or `["ALL"]`) — raises the score without changing campaigns |
-| `set_conversion_action_primary` | Promote/demote what bidding optimizes toward |
+| `set_conversion_action_primary` | Promote/demote what bidding optimizes toward (reads back and reports whether it stuck) |
+| `set_customer_conversion_goals` | Choose which goals are account-default goals |
 | `add_location_targeting` / `remove_campaign_criterion` | Manage geo targeting |
 | `set_ad_schedule` | Restrict ads to staffed hours |
 | `create_call_asset` / `link_asset_to_campaign` | Phone numbers on ads |
