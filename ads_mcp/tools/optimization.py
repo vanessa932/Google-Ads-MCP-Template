@@ -71,16 +71,14 @@ def classify(rec_type: str) -> str:
 
 
 def list_open_recommendations(customer_id: str) -> List[Dict[str, Any]]:
+    # Only fields the current API version accepts in GAQL. The
+    # recommendation.impact.* sub-fields are rejected ("Unrecognized
+    # fields"), which used to break this query and every tool built on it
+    # (get_optimization_score, apply_recommendations, dismiss_recommendations).
     rows = utils.run_query(
         customer_id,
         "SELECT recommendation.resource_name, recommendation.type, "
-        "recommendation.campaign, recommendation.ad_group, "
-        "recommendation.impact.base_metrics.clicks, "
-        "recommendation.impact.potential_metrics.clicks, "
-        "recommendation.impact.base_metrics.conversions, "
-        "recommendation.impact.potential_metrics.conversions, "
-        "recommendation.impact.base_metrics.cost_micros, "
-        "recommendation.impact.potential_metrics.cost_micros "
+        "recommendation.campaign, recommendation.ad_group "
         "FROM recommendation WHERE recommendation.dismissed = FALSE",
     )
     for r in rows:
@@ -107,8 +105,8 @@ def read_scores(customer_id: str) -> Dict[str, Any]:
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))
 def get_optimization_score(customer_id: str) -> Dict[str, Any]:
     """Shows the account's optimization score (0–1, i.e. 0–100%), each
-    enabled campaign's score, and every open recommendation with its
-    estimated impact.
+    enabled campaign's score, and every open recommendation (type,
+    campaign, ad group).
 
     Each recommendation has ``suggested_handling``:
     - ``dismiss_only``: raises budget/spend — never apply, only dismiss.
