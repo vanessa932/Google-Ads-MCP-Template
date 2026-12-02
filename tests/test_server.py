@@ -21,6 +21,7 @@ EXPECTED_TOOLS = {
     # write / management
     "set_conversion_action_primary",
     "set_campaign_conversion_goals",
+    "set_customer_conversion_goals",
     "add_location_targeting",
     "remove_campaign_criterion",
     "set_ad_schedule",

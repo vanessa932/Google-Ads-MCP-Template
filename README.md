@@ -53,7 +53,8 @@ All report tools accept predefined ranges (`LAST_7_DAYS`, `LAST_30_DAYS`, `LAST_
 | `set_ad_status` | Pause / enable / remove an ad |
 | `add_keywords` / `set_keyword_status` | Add or pause/enable/remove keywords |
 | `add_negative_keywords` | Campaign-level negative keywords |
-| `set_conversion_action_primary` | Promote/demote what bidding optimizes toward |
+| `set_conversion_action_primary` | Promote/demote what bidding optimizes toward (reads back and reports whether it stuck) |
+| `set_customer_conversion_goals` | Choose which goals are account-default goals |
 | `add_location_targeting` / `remove_campaign_criterion` | Manage geo targeting |
 | `set_ad_schedule` | Restrict ads to staffed hours |
 | `create_call_asset` / `link_asset_to_campaign` | Phone numbers on ads |
