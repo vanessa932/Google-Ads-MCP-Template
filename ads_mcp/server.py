@@ -19,6 +19,7 @@ from ads_mcp.tools import (  # noqa: F401
     accounts,
     audit,
     metadata,
+    optimization,
     reporting,
     search,
 )
@@ -42,6 +43,7 @@ if not _is_read_only():
         conversions,
         keywords,
         pmax,
+        recommendations,
         targeting,
     )
 

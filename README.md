@@ -36,6 +36,7 @@ Built on the architecture of Google's official read-only [googleads/google-ads-m
 | `search` | Arbitrary GAQL query against any Google Ads resource |
 | `get_resource_metadata` | Field discovery for building `search` queries |
 | `list_conversion_actions` | Audit what Smart Bidding optimizes toward |
+| `get_optimization_score` | Optimization score (account + campaigns) and open recommendations, each tagged apply / review / dismiss_only |
 | `list_campaign_criteria` | Audit a campaign's geo/schedule/device targeting |
 | `suggest_geo_targets` | Resolve place names to geo target IDs |
 
@@ -53,6 +54,8 @@ All report tools accept predefined ranges (`LAST_7_DAYS`, `LAST_30_DAYS`, `LAST_
 | `set_ad_status` | Pause / enable / remove an ad |
 | `add_keywords` / `set_keyword_status` | Add or pause/enable/remove keywords |
 | `add_negative_keywords` | Campaign-level negative keywords |
+| `apply_recommendations` | Apply recommendations (budget increases always refused; risky ones need explicit approval) |
+| `dismiss_recommendations` | Dismiss recommendations (or `["ALL"]`) — raises the score without changing campaigns |
 | `set_conversion_action_primary` | Promote/demote what bidding optimizes toward (reads back and reports whether it stuck) |
 | `set_customer_conversion_goals` | Choose which goals are account-default goals |
 | `add_location_targeting` / `remove_campaign_criterion` | Manage geo targeting |
