@@ -18,6 +18,7 @@ EXPECTED_TOOLS = {
     "list_conversion_actions",
     "list_campaign_criteria",
     "suggest_geo_targets",
+    "get_optimization_score",
     # write / management
     "set_conversion_action_primary",
     "set_campaign_conversion_goals",
@@ -40,6 +41,8 @@ EXPECTED_TOOLS = {
     "set_keyword_status",
     "add_negative_keywords",
     "create_performance_max_campaign",
+    "apply_recommendations",
+    "dismiss_recommendations",
 }
 
 
