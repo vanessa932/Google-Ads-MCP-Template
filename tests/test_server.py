@@ -20,6 +20,7 @@ EXPECTED_TOOLS = {
     "suggest_geo_targets",
     "get_optimization_score",
     # write / management
+    "create_client_account",
     "set_conversion_action_primary",
     "set_campaign_conversion_goals",
     "set_customer_conversion_goals",

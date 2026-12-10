@@ -35,6 +35,7 @@ def _is_read_only() -> bool:
 
 if not _is_read_only():
     from ads_mcp.tools import (  # noqa: F401
+        account_management,
         ad_groups,
         ads,
         assets,
